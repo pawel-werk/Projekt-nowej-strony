@@ -138,7 +138,7 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
         },
         {
           problem: "Nie masz czasu koordynować wielu wykonawców",
-          solution: "Obsługujemy cały projekt — od pomiaru i projektu 3D, po montaż i instalację sprzętów.",
+          solution: "Obsługujemy cały i projektu 3D, po montaż i instalację sprzętów.",
           icon: "🔧",
         },
         {
