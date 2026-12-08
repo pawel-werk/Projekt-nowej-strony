@@ -26,8 +26,6 @@ type AppView = 'home' | 'privacy' | 'blog' | 'blog-post' | 'sale' | 'team';
 
 export default function App() {
   const [lang, setLang] = useState<'pl' | 'en'>('pl');
-  const [prefilledCategory, setPrefilledCategory] = useState<string>('');
-  const [prefilledMessage, setPrefilledMessage] = useState<string>('');
   const [isTopBarVisible, setIsTopBarVisible] = useState(true);
   const [currentView, setCurrentView] = useState<AppView>('home');
   const [activeBlogSlug, setActiveBlogSlug] = useState<string>('');
@@ -42,13 +40,11 @@ export default function App() {
     if (path === '/polityka-prywatnosci' || hash === '#polityka-prywatnosci') {
       return { view: 'privacy' };
     }
-    
-    // Obsługa nowej ścieżki wyprzedaży
+
     if (path === '/wyprzedaz' || hash === '#wyprzedaz') {
       return { view: 'sale' };
     }
 
-    // Obsługa ścieżki zespołu
     if (path === '/zespol' || hash === '#zespol') {
       return { view: 'team' };
     }
@@ -131,18 +127,6 @@ export default function App() {
     }
   };
 
-  const handleSelectService = (serviceTitle: string) => {
-    setPrefilledCategory(serviceTitle.includes('Kuchni') ? 'Kuchnia' : 'Nowy projekt / wycena');
-    setPrefilledMessage(`Dzień dobry, interesuje mnie realizacja w zakresie: "${serviceTitle}". Proszę o kontakt w sprawie wstępnych ustaleń.`);
-    scrollTo('contact');
-  };
-
-  const handleSelectProjectForQuote = (projectTitle: string) => {
-    setPrefilledCategory('Nowy projekt / wycena');
-    setPrefilledMessage(`Dzień dobry, podoba mi się Wasza realizacja "${projectTitle}". Chciał(a)bym dowiedzieć się o możliwość i szacunkowy koszt wykonania podobnego projektu.`);
-    scrollTo('contact');
-  };
-
   if (currentView === 'blog-post') {
     return (
       <BlogPostPage
@@ -150,11 +134,7 @@ export default function App() {
         onBackToBlog={() => navigateTo('blog')}
         onBackToHome={() => navigateTo('home')}
         onSelectPost={(slug) => navigateTo('blog-post', slug)}
-        onQuoteRequest={() => {
-          setPrefilledCategory('Nowy projekt / wycena');
-          setPrefilledMessage('Dzień dobry, czytałem Państwa poradnik na blogu i chciałbym skonsultować projekt mebli.');
-          scrollTo('contact');
-        }}
+        onQuoteRequest={() => scrollTo('contact')}
       />
     );
   }
@@ -174,28 +154,18 @@ export default function App() {
 
   if (currentView === 'sale') {
     return (
-      <SalePage 
+      <SalePage
         onBackToHome={() => navigateTo('home')}
-        onQuoteRequest={(productName) => {
-          setPrefilledCategory('Inne');
-          setPrefilledMessage(`Dzień dobry, jestem zainteresowana/y produktem z wyprzedaży: "${productName}". Proszę o potwierdzenie dostępności.`);
-          navigateTo('home');
-          setTimeout(() => scrollTo('contact'), 200);
-        }}
-        onCustomDesignRequest={() => {
-          setPrefilledCategory('Nowy projekt / wycena');
-          setPrefilledMessage('Dzień dobry, interesuje mnie zaprojektowanie i wycena mebli na wymiar według indywidualnego układu.');
-          navigateTo('home');
-          setTimeout(() => scrollTo('contact'), 200);
-        }}
+        onQuoteRequest={() => scrollTo('contact')}
+        onCustomDesignRequest={() => scrollTo('contact')}
       />
     );
   }
 
   if (currentView === 'team') {
     return (
-      <TeamPage 
-        onBackToHome={() => navigateTo('home')} 
+      <TeamPage
+        onBackToHome={() => navigateTo('home')}
         tr={tr}
         onOpenPrivacy={() => navigateTo('privacy')}
         onOpenBlog={() => navigateTo('blog')}
@@ -225,22 +195,13 @@ export default function App() {
 
       <main className="flex-1">
         <Hero tr={tr} onScrollTo={scrollTo} />
-        <Services tr={tr} lang={lang} onSelectService={handleSelectService} />
-        
-        {/* Przekazanie obiektu 'tr' do Portfolio */}
-        <Portfolio tr={tr} lang={lang} onSelectProjectForQuote={handleSelectProjectForQuote} />
-        
-        {/* Przekazanie obiektu 'tr' do baneru wyprzedaży */}
+        <Services tr={tr} lang={lang} onSelectService={() => scrollTo('contact')} />
+        <Portfolio tr={tr} lang={lang} onSelectProjectForQuote={() => scrollTo('contact')} />
         <SaleBanner onOpenSale={() => navigateTo('sale')} tr={tr} />
-        
         <WhyUs tr={tr} />
         <About tr={tr} onOpenTeam={() => navigateTo('team')} />
         <InstagramFeed tr={tr} />
-        <Contact
-          tr={tr}
-          lang={lang}
-          prefilledProject={prefilledCategory}
-        />
+        <Contact tr={tr} lang={lang} />
       </main>
 
       <Footer

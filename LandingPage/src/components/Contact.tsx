@@ -1,13 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { TranslationSchema } from '../data/translations';
 
 interface ContactProps {
   tr: TranslationSchema;
   lang: 'pl' | 'en';
-  prefilledProject?: string | null;
 }
 
-export const Contact: React.FC<ContactProps> = ({ tr, lang, prefilledProject }) => {
+export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,61 +17,7 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang, prefilledProject }) 
 
   const [submitted, setSubmitted] = useState(false);
 
-  // Automatyczne wykrywanie, czy strona jest w języku polskim na podstawie tekstu nagłówka lub kategorii
-  const isPolish = tr.contact.title === "Napisz do nas" || lang === 'pl';
-
-  // Obsługa automatycznego uzupełniania z kliknięcia w realizację w Portfolio
-  useEffect(() => {
-    if (prefilledProject) {
-      setFormData((prev) => ({
-        ...prev,
-        category: tr.contact.categories[0],
-        message:
-          isPolish
-            ? `Dzień dobry, interesuje mnie wycena i szczegóły realizacji podobnej do: "${prefilledProject}". Proszę o kontakt w sprawie wstępnych ustaleń i terminu.`
-            : `Hello, I would like to inquire about a project similar to: "${prefilledProject}". Please contact me regarding preliminary arrangements and availability.`,
-      }));
-    }
-  }, [prefilledProject, isPolish, tr]);
-
-  // Obsługa zmiany wyboru kategorii / tematu z automatycznymi wiadomościami
-  const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selected = e.target.value;
-    const lowerSelected = selected.toLowerCase();
-    let autoMessage = '';
-
-    if (lowerSelected.includes('duplikat') || lowerSelected.includes('invoice') || lowerSelected.includes('faktur')) {
-      autoMessage = isPolish
-        ? 'Dzień dobry,\nZwracam się z prośbą o wystawienie i przesłanie duplikatu faktury VAT powiązanej z moim zamówieniem. Proszę o przesłanie dokumentu w formie elektronicznej na podany adres e-mail.'
-        : 'Dear Werk Mebel Team,\nI kindly request a duplicate copy of the VAT invoice issued for my order, number: . Please send the document electronically to the email address provided.';
-    } else if (lowerSelected.includes('reklamac') || lowerSelected.includes('warranty') || lowerSelected.includes('claim') || lowerSelected.includes('serwis')) {
-      autoMessage = isPolish
-        ? 'Dzień dobry,\nChciałbym zgłosić kwestię serwisową dotyczącą zrealizowanej zabudowy meblowej. Proszę o kontakt, abym mógł przekazać opis problemu oraz dokumentację fotograficzną w celu weryfikacji.'
-        : 'Dear Werk Mebel Team,\nI would like to submit a service claim regarding my furniture installation. Please contact me so I can provide the issue description and photos for review.';
-    } else if (lowerSelected.includes('kuchni') || lowerSelected.includes('kitchen')) {
-      autoMessage = isPolish
-        ? 'Dzień dobry,\nInteresuje mnie zaprojektowanie i wykonanie luksusowej kuchni na wymiar. Zależy mi na funkcjonalnych rozwiązaniach i najwyższej jakości materiałach. Proszę o informację, jak wygląda u Państwa proces wyceny i współpracy.'
-        : 'Hello,\nI am interested in the design and custom manufacturing of a premium kitchen. I value functional solutions and the highest quality materials. Please let me know about your pricing and collaboration process.';
-    } else if (lowerSelected.includes('garderob') || lowerSelected.includes('wardrobe') || lowerSelected.includes('szaf') || lowerSelected.includes('closet')) {
-      autoMessage = isPolish
-        ? 'Dzień dobry,\nPoszukuję wykonawcy do stworzenia zabudowy garderoby na wymiar. Zależy mi na optymalnym wykorzystaniu przestrzeni i eleganckim wykończeniu. Proszę o kontakt w celu omówienia szczegółów.'
-        : 'Hello,\nI am looking for a contractor to build a custom wardrobe. I care about optimal space utilization and an elegant finish. Please contact me to discuss the details.';
-    } else if (lowerSelected.includes('dom') || lowerSelected.includes('kompleks') || lowerSelected.includes('house') || lowerSelected.includes('apartament') || lowerSelected.includes('apartment')) {
-      autoMessage = isPolish
-        ? 'Dzień dobry,\nPlanuję wykończenie wnętrz i interesuje mnie kompleksowa zabudowa meblowa dla całego domu lub apartamentu. Szukam wykonawcy, który zadba o spójny design i najwyższą jakość we wszystkich pomieszczeniach. Proszę o kontakt w sprawie umówienia spotkania.'
-        : 'Hello,\nI am planning an interior fit-out and am interested in comprehensive custom furniture for my entire home/apartment. I am looking for a contractor who will ensure a cohesive design and the highest quality across all rooms. Please contact me to arrange a meeting.';
-    } else if (selected !== '') {
-      autoMessage = isPolish
-        ? 'Dzień dobry,\nChciałbym zapytać o Państwa usługi i wycenę mojego projektu. Proszę o kontakt w wolnej chwili, abyśmy mogli omówić szczegóły i ramy czasowe.'
-        : 'Hello,\nI would like to inquire about your services and get a quote for my project. Please contact me at your earliest convenience so we can discuss the details and timeline.';
-    }
-
-    setFormData((prev) => ({
-      ...prev,
-      category: selected,
-      message: autoMessage,
-    }));
-  };
+  const isPolish = tr.contact.title === 'Napisz do nas' || lang === 'pl';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,9 +33,6 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang, prefilledProject }) 
       });
     }, 4000);
   };
-
-  const isInvoiceActive = formData.category.toLowerCase().includes('duplikat') || formData.category.toLowerCase().includes('invoice');
-  const isClaimActive = formData.category.toLowerCase().includes('reklamac') || formData.category.toLowerCase().includes('warranty') || formData.category.toLowerCase().includes('claim');
 
   return (
     <section id="contact" className="py-28 bg-[#0a0a0a] text-white">
@@ -204,7 +146,6 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang, prefilledProject }) 
                     </a>
                   </div>
                 </div>
-
               </div>
             </div>
 
@@ -318,7 +259,9 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang, prefilledProject }) 
                     </label>
                     <select
                       value={formData.category}
-                      onChange={handleCategoryChange}
+                      onChange={(e) =>
+                        setFormData({ ...formData, category: e.target.value })
+                      }
                       className="w-full bg-[#171717] border border-white/15 px-4 py-3.5 text-white text-sm focus:border-[#c5a880] focus:outline-none transition-colors cursor-pointer"
                     >
                       <option value="">{tr.contact.labels.catPlaceholder}</option>
@@ -338,11 +281,7 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang, prefilledProject }) 
                 {/* Wiadomość */}
                 <div>
                   <label className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 font-mono block mb-2">
-                    {isInvoiceActive
-                      ? (isPolish ? 'TREŚĆ WNIOSKU O DUPLIKAT *' : 'INVOICE REQUEST DETAILS *')
-                      : isClaimActive
-                      ? (isPolish ? 'TREŚĆ ZGŁOSZENIA REKLAMACYJNEGO *' : 'WARRANTY CLAIM DETAILS *')
-                      : `${tr.contact.labels.message} *`}
+                    {tr.contact.labels.message} *
                   </label>
                   <textarea
                     rows={5}
@@ -378,13 +317,7 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang, prefilledProject }) 
                   type="submit"
                   className="w-full py-4 bg-[#c5a880] hover:bg-[#d6bc96] text-black font-medium text-xs tracking-[0.25em] uppercase transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer shadow-lg mt-4"
                 >
-                  <span>
-                    {isInvoiceActive
-                      ? (isPolish ? 'WYŚLIJ PROŚbĘ O DUPLIKAT' : 'REQUEST DUPLICATE')
-                      : isClaimActive
-                      ? (isPolish ? 'PRZEKAŻ ZGŁOSZENIE DO SERWISU' : 'SUBMIT WARRANTY CLAIM')
-                      : tr.contact.labels.submit}
-                  </span>
+                  <span>{tr.contact.labels.submit}</span>
                   <span>→</span>
                 </button>
 
