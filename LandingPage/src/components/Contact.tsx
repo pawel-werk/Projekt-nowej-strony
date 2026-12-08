@@ -124,7 +124,7 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                   </div>
                 </div>
 
-                {/* Biuro projektowe */}
+                {/* Wzorcownia */}
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 border border-white/10 flex items-center justify-center text-neutral-400 shrink-0">
                     <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -134,7 +134,7 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                   </div>
                   <div>
                     <span className="text-[10px] tracking-[0.2em] uppercase text-neutral-500 font-mono block mb-1">
-                      {isPolish ? 'Biuro projektowe' : 'Concept office'}
+                      {isPolish ? 'Wzorcownia' : 'Material library'}
                     </span>
                     <a
                       href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x470fc3f4abef2f5b:0xe1594e460d5bc4da?sa=X&ved=1t:8290&ictx=111"
@@ -266,11 +266,7 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                     >
                       <option value="">{tr.contact.labels.catPlaceholder}</option>
                       {tr.contact.categories.map((cat, idx) => (
-                        <option
-                          key={idx}
-                          value={cat}
-                          className={idx === 1 || idx === 2 ? 'bg-neutral-900 text-[#c5a880]' : ''}
-                        >
+                        <option key={idx} value={cat}>
                           {cat}
                         </option>
                       ))}
