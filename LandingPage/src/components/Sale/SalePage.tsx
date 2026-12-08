@@ -94,7 +94,7 @@ export const SalePage: React.FC<SalePageProps> = ({
     },
     {
       q: 'Jak przebiega odbiór lub dostawa?',
-      a: 'Wskazane promocyjne ceny nie uwzględniają kosztów transportu oraz prac montażowych w lokalizacji klienta. Chętnie zorganizujemy profesjonalny, dedykowany dowóz oraz usługę instalacyjną — koszty te wyceniamy każdorazowo na zapytanie w zależności od odległości.'
+      a: 'Wskazane promocyjne ceny nie uwzględniają kosztów transportu oraz prac montażowych w lokalizacji klienta. Chętnie zorganizujemy profesjonalny, dedykowany dowóz oraz usługę instalacyjną - koszty te wyceniamy każdorazowo na zapytanie w zależności od odległości.'
     }
   ];
 

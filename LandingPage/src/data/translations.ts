@@ -171,10 +171,10 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       ],
       process: [
         { step: "01", title: "Pomiar i wizja", desc: "Przyjeżdżamy na pomiar i rozmawiamy o Twoich potrzebach oraz wizji wnętrza." },
-        { step: "02", title: "Projekt 3D", desc: "Tworzysz mebel razem z naszym projektantem — widzisz efekt zanim powstanie." },
-        { step: "03", title: "Dobór materiałów", desc: "Blaty, fronty, uchwyty, oświetlenie — każdy detal do wyboru." },
+        { step: "02", title: "Projekt 3D", desc: "Tworzysz mebel razem z naszym projektantem - widzisz efekt zanim powstanie." },
+        { step: "03", title: "Dobór materiałów", desc: "Blaty, fronty, uchwyty, oświetlenie - każdy detal do wyboru." },
         { step: "04", title: "Produkcja", desc: "Precyzyjna produkcja w naszym zakładzie pod stałą kontrolą jakości." },
-        { step: "05", title: "Dostawa", desc: "Własny transport — bez uszkodzeń, na czas, z pełną ochroną mebla." },
+        { step: "05", title: "Dostawa", desc: "Własny transport - bez uszkodzeń, na czas, z pełną ochroną mebla." },
         { step: "06", title: "Montaż i odbiór", desc: "Montujemy, instalujemy sprzęty i zostawiamy gotową przestrzeń." },
       ],
     },
@@ -184,10 +184,10 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       items: [
         { title: "Kuchnie na wymiar", desc: "Projekt i wykonanie kuchni skrojonych idealnie pod Twoje potrzeby i wymiary. Fronty, blaty, AGD w zabudowie." },
         { title: "Garderoby i szafy", desc: "Garderoby walk-in, szafy przesuwne i wnękowe z pełną organizacją przestrzeni." },
-        { title: "Meble do salonu", desc: "Biblioteczki, komody, meble TV, zabudowy ścienne — w każdym stylu." },
+        { title: "Meble do salonu", desc: "Biblioteczki, komody, meble TV, zabudowy ścienne - w każdym stylu." },
         { title: "Łazienki", desc: "Szafki łazienkowe, lustra z oświetleniem, blaty i fronty odporne na wilgoć." },
         { title: "Biura i lokale", desc: "Zabudowy biurowe, recepcje, meble do sklepów i lokali usługowych." },
-        { title: "Kompleksowe wnętrza", desc: "Projektujemy i wykonujemy meble do całego mieszkania lub domu — jeden projekt, jeden wykonawca." },
+        { title: "Kompleksowe wnętrza", desc: "Projektujemy i wykonujemy meble do całego mieszkania lub domu - jeden projekt, jeden wykonawca." },
       ],
     },
     instagram: {
@@ -283,12 +283,12 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
         },
         {
           problem: "Coordinating multiple contractors is exhausting",
-          solution: "We handle the entire project — measurement, 3D design, production, delivery, and installation.",
+          solution: "We handle the entire project - measurement, 3D design, production, delivery, and installation.",
           icon: "🔧",
         },
         {
           problem: "You're unsure about material quality",
-          solution: "We work exclusively with certified suppliers. Premium boards, fronts, and hardware — every time.",
+          solution: "We work exclusively with certified suppliers. Premium boards, fronts, and hardware - every time.",
           icon: "✦",
         },
         {
@@ -316,10 +316,10 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       ],
       process: [
         { step: "01", title: "Measurement & vision", desc: "We visit for a measurement and discuss your needs and ideas." },
-        { step: "02", title: "3D design", desc: "Design your furniture with our specialist — see the result before it's made." },
-        { step: "03", title: "Material selection", desc: "Countertops, fronts, handles, lighting — every detail is yours to choose." },
+        { step: "02", title: "3D design", desc: "Design your furniture with our specialist - see the result before it's made." },
+        { step: "03", title: "Material selection", desc: "Countertops, fronts, handles, lighting - every detail is yours to choose." },
         { step: "04", title: "Production", desc: "Precision manufacturing in our workshop under continuous quality control." },
-        { step: "05", title: "Delivery", desc: "Our own transport — no damage, on time, with full protection." },
+        { step: "05", title: "Delivery", desc: "Our own transport - no damage, on time, with full protection." },
         { step: "06", title: "Installation & handover", desc: "We install, wire appliances, and hand over a finished space." },
       ],
     },
@@ -329,10 +329,10 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       items: [
         { title: "Custom kitchens", desc: "Design and manufacture of kitchens tailored to your needs. Fronts, countertops, built-in appliances." },
         { title: "Wardrobes & walk-ins", desc: "Walk-in wardrobes, sliding and alcove wardrobes with full interior organisation." },
-        { title: "Living room furniture", desc: "Bookcases, sideboards, TV units, wall systems — in any style." },
+        { title: "Living room furniture", desc: "Bookcases, sideboards, TV units, wall systems - in any style." },
         { title: "Bathrooms", desc: "Bathroom cabinets, lit mirrors, moisture-resistant countertops and fronts." },
         { title: "Offices & commercial", desc: "Office builds, reception desks, shop and hospitality furniture." },
-        { title: "Full interiors", desc: "We design and manufacture furniture for an entire apartment or house — one project, one contractor." },
+        { title: "Full interiors", desc: "We design and manufacture furniture for an entire apartment or house - one project, one contractor." },
       ],
     },
     instagram: {

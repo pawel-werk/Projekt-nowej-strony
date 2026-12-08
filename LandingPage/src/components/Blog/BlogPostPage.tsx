@@ -161,7 +161,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
                     <p className="mb-3">„{block.quote}”</p>
                     {block.author && (
                       <footer className="text-xs uppercase tracking-[0.2em] text-[#c5a880] not-italic font-sans">
-                        — {block.author}
+                        - {block.author}
                       </footer>
                     )}
                   </blockquote>

@@ -15,7 +15,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: 'paragraph',
-        text: 'Projektowanie luksusowej kuchni na zamówienie to znacznie więcej niż wybór frontów i odcieni forniru. Prawdziwy kunszt stolarski i architektoniczny objawia się w ergonomii — w tym, jak intuicyjnie dłoń trafia na uchwyt zintegrowany i jak płynnie przebiega przygotowywanie posiłków.',
+        text: 'Projektowanie luksusowej kuchni na zamówienie to znacznie więcej niż wybór frontów i odcieni forniru. Prawdziwy kunszt stolarski i architektoniczny objawia się w ergonomii - w tym, jak intuicyjnie dłoń trafia na uchwyt zintegrowany i jak płynnie przebiega przygotowywanie posiłków.',
       },
       {
         type: 'heading2',
@@ -45,7 +45,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'paragraph',
-        text: 'Standardowe 86 cm wysokości mebli z sieciówek to relikt minionej epoki. W realizacjach Werk Mebel wysokość cokołu i korpusu kalibrujemy precyzyjnie pod wzrost domowników — zazwyczaj w przedziale 90–94 cm, co całkowicie odciąża odcinek lędźwiowy kręgosłupa.',
+        text: 'Standardowe 86 cm wysokości mebli z sieciówek to relikt minionej epoki. W realizacjach Werk Mebel wysokość cokołu i korpusu kalibrujemy precyzyjnie pod wzrost domowników - zazwyczaj w przedziale 90–94 cm, co całkowicie odciąża odcinek lędźwiowy kręgosłupa.',
       },
       {
         type: 'quote',

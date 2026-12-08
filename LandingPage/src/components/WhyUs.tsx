@@ -65,7 +65,7 @@ export const WhyUs: React.FC<WhyUsProps> = ({ tr }) => {
 
               {/* Problem */}
               <p className="text-[11px] tracking-[0.2em] uppercase mb-4 text-gray-500 group-hover:text-[#c5a880] transition-colors font-medium">
-                — {item.problem}
+                - {item.problem}
               </p>
 
               {/* Solution */}
