@@ -111,7 +111,7 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
     hero: {
       eyebrow: "Meble na wymiar · 15 lat doświadczenia",
       headline: "Jedna firma.\nWszystkie meble.",
-      sub: "Kompleksowe wykonanie mebli na wymiar dla całego domu — od kuchni, przez garderoby, po salony. Precyzja, trwałość i design premium.",
+      sub: "Kompleksowe wykonanie mebli na wymiar dla całego domu - od kuchni, przez garderoby, po salony. Precyzja, trwałość i design premium.",
       cta1: "Zobacz realizacje",
       cta2: "Zapytaj o wycenę",
     },
@@ -256,7 +256,7 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
     hero: {
       eyebrow: "Custom furniture · 15 years of experience",
       headline: "One company.\nAll your furniture.",
-      sub: "End-to-end custom furniture for the entire home — from kitchens to wardrobes and living rooms. Premium design, precision craftsmanship, lasting quality.",
+      sub: "End-to-end custom furniture for the entire home - from kitchens to wardrobes and living rooms. Premium design, precision craftsmanship, lasting quality.",
       cta1: "View projects",
       cta2: "Request a quote",
     },
