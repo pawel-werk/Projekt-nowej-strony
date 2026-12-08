@@ -211,14 +211,14 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       },
       categories: [
         "Nowy projekt / wycena",
-        "Reklamacja",
-        "Duplikat faktury",
         "Kuchnia",
         "Garderoba / szafa",
         "Salon / biblioteka",
         "Łazienka",
         "Kompleksowe wnętrze",
         "Biuro / lokal",
+        "Duplikat faktury",
+        "Reklamacja",
         "Inne"
       ],
       success: "Dziękujemy! Odezwiemy się wkrótce.",
@@ -356,14 +356,14 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       },
       categories: [
         "New project / quote",
-        "Complaint",
-        "Invoice duplicate request",
         "Kitchen",
         "Wardrobe / walk-in",
         "Living room / library",
         "Bathroom",
         "Full interior",
         "Office / commercial",
+        "Invoice duplicate request",
+        "Complaint",
         "Other"
       ],
       success: "Thank you! We'll be in touch shortly.",
