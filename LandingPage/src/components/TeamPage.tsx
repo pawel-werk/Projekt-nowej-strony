@@ -56,7 +56,7 @@ export const TeamPage: React.FC<TeamPageProps> = ({ onBackToHome, tr, onOpenPriv
                 key={member.id} 
                 className="group bg-white border border-[#e0ddd8] flex flex-col md:flex-row transition-all duration-300 hover:-translate-y-1 hover:border-[#c8a96e]/60 hover:shadow-[0_15px_40px_rgba(0,0,0,0.06)] overflow-hidden"
               >
-                {/* Obrazek - Zmienione proporcje z 1/3 na 2/5 i powiększony rozmiar ilustracji */}
+                {/* Obrazek */}
                 <div className="w-full md:w-2/5 lg:w-2/5 bg-[#f5f5f3] flex items-center justify-center p-8 md:p-12 border-b md:border-b-0 md:border-r border-[#e0ddd8] group-hover:bg-white transition-colors duration-500">
                   <div className="w-48 h-48 md:w-64 md:h-64 relative">
                     <img 
@@ -70,7 +70,7 @@ export const TeamPage: React.FC<TeamPageProps> = ({ onBackToHome, tr, onOpenPriv
                   </div>
                 </div>
 
-                {/* Tekst - Zmienione proporcje na 3/5 */}
+                {/* Tekst */}
                 <div className="w-full md:w-3/5 lg:w-3/5 p-8 md:p-10 flex flex-col justify-center text-left">
                   <h3 className="font-serif text-2xl md:text-3xl text-[#0a0a0a] mb-2">{member.name}</h3>
                   <p className="text-[10px] tracking-[0.2em] uppercase text-[#c8a96e] mb-5 font-medium">{member.role}</p>
@@ -85,12 +85,6 @@ export const TeamPage: React.FC<TeamPageProps> = ({ onBackToHome, tr, onOpenPriv
                       </svg>
                       {member.email}
                     </a>
-                    <a href={`tel:${member.phone.replace(/\s/g, '')}`} className="text-xs tracking-widest text-[#c8a96e] hover:text-[#0a0a0a] transition-colors flex items-center gap-2.5" aria-label={`Zadzwoń do ${member.name}`}>
-                      <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                      </svg>
-                      {member.phone}
-                    </a>
                   </div>
                 </div>
               </article>
@@ -99,7 +93,7 @@ export const TeamPage: React.FC<TeamPageProps> = ({ onBackToHome, tr, onOpenPriv
         </section>
       </main>
 
-      {/* Stopka - Jasny motyw wymuszony atrybutem theme */}
+      {/* Stopka */}
       <Footer 
         tr={tr} 
         onOpenPrivacy={onOpenPrivacy} 
