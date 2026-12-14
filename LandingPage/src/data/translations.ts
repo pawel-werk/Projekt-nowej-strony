@@ -77,6 +77,30 @@ export interface TranslationSchema {
     success: string;
     direct: string;
     recaptcha: string;
+    preferences: {
+      sentBadge: string;
+      title: string;
+      sub: string;
+      methodLabel: string;
+      methods: {
+        phone: string;
+        email: string;
+        showroom: string;
+        showroomHint: string;
+      };
+      phonePrompt: string;
+      dayLabel: string;
+      anyDay: string;
+      customDay: string;
+      tomorrow: string;
+      timeLabel: string;
+      anyTime: string;
+      submit: string;
+      skip: string;
+      doneTitle: string;
+      doneSummary: string;
+      reset: string;
+    };
   };
   footer: {
     tagline: string;
@@ -224,6 +248,30 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       success: "Dziękujemy! Odezwiemy się wkrótce.",
       direct: "Wolisz pisać bezpośrednio?",
       recaptcha: "Ten formularz jest chroniony przez reCAPTCHA.",
+      preferences: {
+        sentBadge: "Wiadomość została wysłana. Dziękujemy za kontakt.",
+        title: "Preferowana forma i pora kontaktu",
+        sub: "Wybierz preferowaną formę i orientacyjny czas kontaktu zwrotnego — dostosujemy się do Ciebie.",
+        methodLabel: "Preferowana forma kontaktu",
+        methods: {
+          phone: "Telefon",
+          email: "E-mail",
+          showroom: "Spotkanie w salonie",
+          showroomHint: "Aleja Bielany",
+        },
+        phonePrompt: "Podaj numer telefonu do kontaktu",
+        dayLabel: "Preferowany dzień",
+        anyDay: "Dowolny dzień",
+        customDay: "Inny dzień",
+        tomorrow: "Jutro",
+        timeLabel: "Preferowany przedział godzinowy",
+        anyTime: "Dowolna pora",
+        submit: "Zapisz preferencje",
+        skip: "Pomiń — odezwijcie się w dogodnym momencie",
+        doneTitle: "Preferencje zapisane",
+        doneSummary: "Dziękujemy. Postaramy się odezwać zgodnie z wybranymi preferencjami:",
+        reset: "Wyślij kolejną wiadomość",
+      },
     },
     footer: {
       tagline: "Meble na wymiar dla wymagających.",
@@ -369,6 +417,30 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       success: "Thank you! We'll be in touch shortly.",
       direct: "Prefer to write directly?",
       recaptcha: "This form is protected by reCAPTCHA.",
+      preferences: {
+        sentBadge: "Message sent. Thank you for reaching out.",
+        title: "When is the best time to reach you?",
+        sub: "Let us know your preferred way and time window for a reply — we'll adapt to your schedule.",
+        methodLabel: "Preferred contact method",
+        methods: {
+          phone: "Phone call",
+          email: "E-mail",
+          showroom: "Showroom visit",
+          showroomHint: "Aleja Bielany",
+        },
+        phonePrompt: "Enter your phone number",
+        dayLabel: "Preferred day",
+        anyDay: "Any day",
+        customDay: "Other date",
+        tomorrow: "Tomorrow",
+        timeLabel: "Preferred time window",
+        anyTime: "Any time",
+        submit: "Save preferences",
+        skip: "Skip — reach out anytime",
+        doneTitle: "Preferences saved",
+        doneSummary: "Thank you. We'll reach out according to your preferences:",
+        reset: "Send another message",
+      },
     },
     footer: {
       tagline: "Custom furniture for discerning clients.",
