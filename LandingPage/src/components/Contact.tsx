@@ -42,9 +42,9 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
   const isPolish = tr.contact.title === 'Napisz do nas' || lang === 'pl';
   const prefs = tr.contact.preferences;
 
-  // Generuje najbliższe 5 dni roboczych (pon.–sob., z pominięciem niedzieli)
+  // 5 najbliższych dni roboczych (pon.–sob.) -> razem z "Inna data" daje równy układ 3×2
   const upcomingDays = useMemo(() => {
-    const days: { value: string; label: string }[] = [];
+    const days: { value: string; weekday: string; dateStr: string }[] = [];
     const cursor = new Date();
     let offset = 0;
 
@@ -55,24 +55,24 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
     while (days.length < 5) {
       offset += 1;
       cursor.setDate(cursor.getDate() + 1);
-      if (cursor.getDay() === 0) continue; // Niedziela - salon nieczynny
+      if (cursor.getDay() === 0) continue;
 
       const iso = formatIsoLocal(cursor);
       const dayNum = String(cursor.getDate()).padStart(2, '0');
       const monthNum = String(cursor.getMonth() + 1).padStart(2, '0');
 
-      let label = '';
-      if (offset === 1) {
-        label = isPolish
-          ? `${prefs.tomorrow} · ${dayNum}.${monthNum}`
-          : `${prefs.tomorrow} · ${monthsEn[cursor.getMonth()]} ${cursor.getDate()}`;
-      } else {
-        label = isPolish
-          ? `${weekdaysPl[cursor.getDay()]} · ${dayNum}.${monthNum}`
-          : `${weekdaysEn[cursor.getDay()]} · ${monthsEn[cursor.getMonth()]} ${cursor.getDate()}`;
-      }
+      const weekday =
+        offset === 1
+          ? prefs.tomorrow
+          : isPolish
+            ? weekdaysPl[cursor.getDay()]
+            : weekdaysEn[cursor.getDay()];
 
-      days.push({ value: iso, label });
+      const dateStr = isPolish
+        ? `${dayNum}.${monthNum}`
+        : `${monthsEn[cursor.getMonth()]} ${cursor.getDate()}`;
+
+      days.push({ value: iso, weekday, dateStr });
     }
 
     return days;
@@ -124,19 +124,19 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
       return isPolish ? `${d}.${m}.${y}` : customDate;
     }
     const found = upcomingDays.find((d) => d.value === prefDay);
-    return found ? found.label : prefDay;
+    return found ? `${found.weekday}, ${found.dateStr}` : prefDay;
   };
 
   const getSelectedMethodDisplay = () => {
     if (prefMethod === 'phone') {
       return formData.phone.trim()
-        ? `${prefs.methods.phone} (${formData.phone.trim()})`
+        ? `${prefs.methods.phone} · ${formData.phone.trim()}`
         : prefs.methods.phone;
     }
     if (prefMethod === 'showroom') {
-      return `${prefs.methods.showroom} (${prefs.methods.showroomHint})`;
+      return prefs.methods.showroomHint;
     }
-    return prefs.methods.email;
+    return formData.email.trim() || prefs.methods.email;
   };
 
   return (
@@ -288,8 +288,8 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
             </div>
           </div>
 
-          {/* Prawa kolumna: Formularz / Krok 2 Preferencje / Podsumowanie */}
-          <div className="lg:col-span-7 bg-[#121212] border border-white/10 p-8 md:p-12">
+          {/* Prawa kolumna: Formularz / Preferencje kontaktu / Podsumowanie */}
+          <div className="lg:col-span-7 bg-[#121212] border border-white/10 p-8 md:p-12 flex flex-col justify-center">
             {step === 'form' && (
               <form onSubmit={handleInitialSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -417,42 +417,46 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
             )}
 
             {step === 'preferences' && (
-              <form onSubmit={handleSavePreferences} className="space-y-7">
-                {/* Pasek potwierdzenia wysłania wiadomości */}
-                <div className="flex items-center gap-3 px-4 py-3 bg-[#171717] border border-[#c5a880]/40 text-xs text-neutral-200">
-                  <span className="w-5 h-5 shrink-0 border border-[#c5a880] text-[#c5a880] flex items-center justify-center text-[11px]">
-                    ✓
-                  </span>
-                  <span className="font-light">{prefs.sentBadge}</span>
-                </div>
-
-                {/* Nagłówek kroku 2 */}
-                <div className="border-b border-white/10 pb-5">
-                  <h3 className="font-serif text-2xl md:text-3xl text-white mb-2">
+              <form onSubmit={handleSavePreferences} className="space-y-8">
+                {/* Nagłówek w estetyce Werk Mebel (bez ciężkiego alert-boxa) */}
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="w-6 h-[1px] bg-[#c5a880]" />
+                    <span className="text-[10px] tracking-[0.28em] uppercase text-[#c5a880] font-medium">
+                      {prefs.sentBadge}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl md:text-[28px] text-white tracking-tight leading-snug mb-2">
                     {prefs.title}
                   </h3>
-                  <p className="text-neutral-400 text-xs md:text-sm font-light leading-relaxed">
+                  <p className="text-neutral-400 text-sm font-light leading-relaxed max-w-lg">
                     {prefs.sub}
                   </p>
                 </div>
 
-                {/* Preferowana forma kontaktu */}
+                {/* 01 · Forma kontaktu (równa siatka architektoniczna 3 kolumny) */}
                 <div>
-                  <label className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 font-mono block mb-3">
-                    {prefs.methodLabel}
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <span className="text-[10px] tracking-[0.2em] text-[#c5a880] font-medium tabular-nums">
+                      01
+                    </span>
+                    <span className="text-[10px] tracking-[0.24em] uppercase text-neutral-400 font-medium">
+                      {prefs.methodLabel}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/10 border border-white/10">
                     {(
                       [
                         {
                           id: 'phone' as ContactMethod,
                           label: prefs.methods.phone,
-                          hint: formData.phone.trim() || undefined,
+                          hint: formData.phone.trim() || prefs.methods.phoneFallback,
                         },
                         {
                           id: 'email' as ContactMethod,
                           label: prefs.methods.email,
-                          hint: formData.email.trim() || undefined,
+                          hint: formData.email.trim() || prefs.methods.emailFallback,
                         },
                         {
                           id: 'showroom' as ContactMethod,
@@ -470,36 +474,34 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                             setPrefMethod(option.id);
                             setPhoneError(false);
                           }}
-                          className={`text-left p-4 border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-1.5 ${
+                          className={`relative text-left px-5 py-4 transition-colors duration-200 cursor-pointer flex flex-col justify-between gap-2 ${
                             isActive
-                              ? 'bg-[#c5a880]/12 border-[#c5a880] text-white'
-                              : 'bg-[#171717] border-white/15 text-neutral-300 hover:border-white/35'
+                              ? 'bg-[#1b1915] text-white'
+                              : 'bg-[#141414] text-neutral-400 hover:bg-[#181818] hover:text-neutral-200'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-medium tracking-wide">
-                              {option.label}
-                            </span>
-                            <span
-                              className={`w-2 h-2 rounded-full transition-colors ${
-                                isActive ? 'bg-[#c5a880]' : 'bg-white/15'
-                              }`}
-                            />
-                          </div>
-                          {option.hint && (
-                            <span className="text-[10px] text-neutral-400 font-mono truncate">
-                              {option.hint}
-                            </span>
+                          {isActive && (
+                            <span className="absolute inset-x-0 top-0 h-[2px] bg-[#c5a880]" />
                           )}
+                          <span className="text-sm font-serif tracking-wide">
+                            {option.label}
+                          </span>
+                          <span
+                            className={`text-[11px] font-light truncate tabular-nums ${
+                              isActive ? 'text-[#c5a880]' : 'text-neutral-500'
+                            }`}
+                          >
+                            {option.hint}
+                          </span>
                         </button>
                       );
                     })}
                   </div>
 
-                  {/* Jeśli wybrano telefon, a klient nie podał go w pierwszym kroku */}
+                  {/* Pole na numer telefonu, jeśli nie został podany w kroku 1 */}
                   {prefMethod === 'phone' && (!formData.phone.trim() || phoneError) && (
                     <div className="mt-4">
-                      <label className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 font-mono block mb-2">
+                      <label className="text-[10px] tracking-[0.22em] uppercase text-neutral-400 block mb-2">
                         {prefs.phonePrompt} *
                       </label>
                       <input
@@ -509,7 +511,7 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                           setFormData({ ...formData, phone: e.target.value });
                           if (e.target.value.trim()) setPhoneError(false);
                         }}
-                        className={`w-full bg-[#171717] border px-4 py-3 text-white text-sm focus:outline-none transition-colors ${
+                        className={`w-full bg-[#171717] border px-4 py-3 text-white text-sm tabular-nums focus:outline-none transition-colors ${
                           phoneError
                             ? 'border-red-400/80 focus:border-red-400'
                             : 'border-white/15 focus:border-[#c5a880]'
@@ -520,27 +522,35 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                   )}
                 </div>
 
-                {/* Wybór dnia i godzin (dla telefonu oraz spotkania w salonie) */}
+                {/* 02 & 03 · Dzień i godziny (widoczne dla telefonu oraz spotkania) */}
                 {prefMethod !== 'email' && (
                   <>
-                    {/* Preferowany dzień */}
+                    {/* 02 · Preferowany dzień (symetryczna siatka 3×2 bez sierot) */}
                     <div>
-                      <label className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 font-mono block mb-3">
-                        {prefs.dayLabel}
-                      </label>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex items-center justify-between gap-4 mb-3">
+                        <div className="flex items-center gap-2.5">
+                          <span className="text-[10px] tracking-[0.2em] text-[#c5a880] font-medium tabular-nums">
+                            02
+                          </span>
+                          <span className="text-[10px] tracking-[0.24em] uppercase text-neutral-400 font-medium">
+                            {prefs.dayLabel}
+                          </span>
+                        </div>
+
                         <button
                           type="button"
                           onClick={() => setPrefDay('any')}
-                          className={`px-3.5 py-2.5 text-xs border transition-colors cursor-pointer ${
+                          className={`text-[10px] tracking-[0.2em] uppercase transition-colors cursor-pointer bg-transparent border-0 pb-0.5 ${
                             prefDay === 'any'
-                              ? 'bg-[#c5a880]/15 border-[#c5a880] text-white font-medium'
-                              : 'bg-[#171717] border-white/15 text-neutral-300 hover:border-white/35'
+                              ? 'text-[#c5a880] border-b border-[#c5a880]'
+                              : 'text-neutral-500 hover:text-neutral-300'
                           }`}
                         >
                           {prefs.anyDay}
                         </button>
+                      </div>
 
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-white/10 border border-white/10">
                         {upcomingDays.map((day) => {
                           const isActive = prefDay === day.value;
                           return (
@@ -548,13 +558,23 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                               key={day.value}
                               type="button"
                               onClick={() => setPrefDay(day.value)}
-                              className={`px-3.5 py-2.5 text-xs border transition-colors cursor-pointer ${
+                              className={`relative px-4 py-3.5 text-left transition-colors duration-200 cursor-pointer flex items-baseline justify-between gap-2 ${
                                 isActive
-                                  ? 'bg-[#c5a880]/15 border-[#c5a880] text-white font-medium'
-                                  : 'bg-[#171717] border-white/15 text-neutral-300 hover:border-white/35'
+                                  ? 'bg-[#1b1915] text-white'
+                                  : 'bg-[#141414] text-neutral-400 hover:bg-[#181818] hover:text-neutral-200'
                               }`}
                             >
-                              {day.label}
+                              {isActive && (
+                                <span className="absolute inset-x-0 top-0 h-[2px] bg-[#c5a880]" />
+                              )}
+                              <span className="text-xs font-medium">{day.weekday}</span>
+                              <span
+                                className={`text-xs tabular-nums ${
+                                  isActive ? 'text-[#c5a880]' : 'text-neutral-500'
+                                }`}
+                              >
+                                {day.dateStr}
+                              </span>
                             </button>
                           );
                         })}
@@ -565,48 +585,74 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                             setPrefDay('custom');
                             if (!customDate) setCustomDate(minCustomDate);
                           }}
-                          className={`px-3.5 py-2.5 text-xs border transition-colors cursor-pointer ${
+                          className={`relative px-4 py-3.5 text-left transition-colors duration-200 cursor-pointer flex items-center justify-between gap-2 ${
                             prefDay === 'custom'
-                              ? 'bg-[#c5a880]/15 border-[#c5a880] text-white font-medium'
-                              : 'bg-[#171717] border-white/15 text-neutral-300 hover:border-white/35'
+                              ? 'bg-[#1b1915] text-white'
+                              : 'bg-[#141414] text-neutral-400 hover:bg-[#181818] hover:text-neutral-200'
                           }`}
                         >
-                          {prefs.customDay}
+                          {prefDay === 'custom' && (
+                            <span className="absolute inset-x-0 top-0 h-[2px] bg-[#c5a880]" />
+                          )}
+                          <span className="text-xs font-medium">{prefs.customDay}</span>
+                          <svg
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              prefDay === 'custom' ? 'text-[#c5a880]' : 'text-neutral-500'
+                            }`}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.5}
+                              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                            />
+                          </svg>
                         </button>
                       </div>
 
                       {prefDay === 'custom' && (
-                        <div className="mt-3 max-w-xs">
+                        <div className="mt-3">
                           <input
                             type="date"
                             min={minCustomDate}
                             value={customDate}
                             onChange={(e) => setCustomDate(e.target.value)}
                             style={{ colorScheme: 'dark' }}
-                            className="w-full bg-[#171717] border border-white/15 px-3.5 py-2.5 text-white text-xs font-mono focus:border-[#c5a880] focus:outline-none transition-colors"
+                            className="w-full sm:w-56 bg-[#171717] border border-white/15 px-3.5 py-2.5 text-white text-xs tabular-nums focus:border-[#c5a880] focus:outline-none transition-colors"
                           />
                         </div>
                       )}
                     </div>
 
-                    {/* Preferowany przedział godzinowy */}
+                    {/* 03 · Przedział godzinowy (równa siatka 4×1 bez sierot) */}
                     <div>
-                      <label className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 font-mono block mb-3">
-                        {prefs.timeLabel}
-                      </label>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex items-center justify-between gap-4 mb-3">
+                        <div className="flex items-center gap-2.5">
+                          <span className="text-[10px] tracking-[0.2em] text-[#c5a880] font-medium tabular-nums">
+                            03
+                          </span>
+                          <span className="text-[10px] tracking-[0.24em] uppercase text-neutral-400 font-medium">
+                            {prefs.timeLabel}
+                          </span>
+                        </div>
+
                         <button
                           type="button"
                           onClick={() => setPrefTime('any')}
-                          className={`px-3.5 py-2.5 text-xs border transition-colors cursor-pointer ${
+                          className={`text-[10px] tracking-[0.2em] uppercase transition-colors cursor-pointer bg-transparent border-0 pb-0.5 ${
                             prefTime === 'any'
-                              ? 'bg-[#c5a880]/15 border-[#c5a880] text-white font-medium'
-                              : 'bg-[#171717] border-white/15 text-neutral-300 hover:border-white/35'
+                              ? 'text-[#c5a880] border-b border-[#c5a880]'
+                              : 'text-neutral-500 hover:text-neutral-300'
                           }`}
                         >
                           {prefs.anyTime}
                         </button>
+                      </div>
 
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/10 border border-white/10">
                         {TIME_SLOTS.map((slot) => {
                           const isActive = prefTime === slot;
                           return (
@@ -614,12 +660,15 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                               key={slot}
                               type="button"
                               onClick={() => setPrefTime(slot)}
-                              className={`px-3.5 py-2.5 text-xs font-mono border transition-colors cursor-pointer ${
+                              className={`relative px-3 py-3.5 text-center text-xs tabular-nums transition-colors duration-200 cursor-pointer ${
                                 isActive
-                                  ? 'bg-[#c5a880]/15 border-[#c5a880] text-white font-medium'
-                                  : 'bg-[#171717] border-white/15 text-neutral-300 hover:border-white/35'
+                                  ? 'bg-[#1b1915] text-white font-medium'
+                                  : 'bg-[#141414] text-neutral-400 hover:bg-[#181818] hover:text-neutral-200'
                               }`}
                             >
+                              {isActive && (
+                                <span className="absolute inset-x-0 top-0 h-[2px] bg-[#c5a880]" />
+                              )}
                               {slot}
                             </button>
                           );
@@ -629,60 +678,80 @@ export const Contact: React.FC<ContactProps> = ({ tr, lang }) => {
                   </>
                 )}
 
-                {/* Akcje */}
-                <div className="pt-2 space-y-4">
-                  <button
-                    type="submit"
-                    className="w-full py-4 bg-[#c5a880] hover:bg-[#d6bc96] text-black font-medium text-xs tracking-[0.25em] uppercase transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer shadow-lg"
-                  >
-                    <span>{prefs.submit}</span>
-                    <span>→</span>
-                  </button>
-
-                  <div className="text-center">
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="text-[11px] text-neutral-400 hover:text-white transition-colors underline underline-offset-4 decoration-white/20 cursor-pointer bg-transparent border-0 font-light"
-                    >
-                      {prefs.skip}
-                    </button>
-                  </div>
-                </div>
+                {/* Główne CTA */}
+                <button
+                  type="submit"
+                  className="w-full py-4 bg-[#c5a880] hover:bg-[#d6bc96] text-black font-medium text-xs tracking-[0.25em] uppercase transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer"
+                >
+                  <span>{prefs.submit}</span>
+                  <span>→</span>
+                </button>
               </form>
             )}
 
             {step === 'done' && (
-              <div className="py-16 text-center space-y-5">
-                <div className="w-14 h-14 mx-auto border border-[#c5a880] text-[#c5a880] flex items-center justify-center text-2xl font-serif">
-                  ✓
+              <div className="py-10 space-y-8">
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="w-6 h-[1px] bg-[#c5a880]" />
+                    <span className="text-[10px] tracking-[0.28em] uppercase text-[#c5a880] font-medium">
+                      {prefs.doneEyebrow}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl md:text-3xl text-white mb-2">
+                    {prefs.doneTitle}
+                  </h3>
+                  <p className="text-neutral-400 text-sm font-light leading-relaxed max-w-md">
+                    {prefs.doneSummary}
+                  </p>
                 </div>
-                <h3 className="font-serif text-2xl text-white">
-                  {prefs.doneTitle}
-                </h3>
-                <p className="text-neutral-400 text-sm max-w-md mx-auto font-light leading-relaxed">
-                  {prefs.doneSummary}
-                </p>
 
-                <div className="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-3 bg-[#171717] border border-white/10 text-xs text-neutral-200 font-mono">
-                  <span className="text-[#c5a880]">{getSelectedMethodDisplay()}</span>
+                {/* Architektoniczna karta podsumowania */}
+                <div
+                  className={`grid gap-px bg-white/10 border border-white/10 ${
+                    prefMethod === 'email' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'
+                  }`}
+                >
+                  <div className="bg-[#141414] p-5">
+                    <span className="text-[10px] tracking-[0.22em] uppercase text-neutral-500 block mb-1.5">
+                      {prefs.summaryMethod}
+                    </span>
+                    <span className="text-sm text-white font-light tabular-nums">
+                      {getSelectedMethodDisplay()}
+                    </span>
+                  </div>
+
                   {prefMethod !== 'email' && (
                     <>
-                      <span className="text-neutral-600">·</span>
-                      <span>{getSelectedDayDisplay()}</span>
-                      <span className="text-neutral-600">·</span>
-                      <span>{prefTime === 'any' ? prefs.anyTime : prefTime}</span>
+                      <div className="bg-[#141414] p-5">
+                        <span className="text-[10px] tracking-[0.22em] uppercase text-neutral-500 block mb-1.5">
+                          {prefs.summaryDay}
+                        </span>
+                        <span className="text-sm text-white font-light tabular-nums">
+                          {getSelectedDayDisplay()}
+                        </span>
+                      </div>
+
+                      <div className="bg-[#141414] p-5">
+                        <span className="text-[10px] tracking-[0.22em] uppercase text-neutral-500 block mb-1.5">
+                          {prefs.summaryTime}
+                        </span>
+                        <span className="text-sm text-white font-light tabular-nums">
+                          {prefTime === 'any' ? prefs.anyTime : prefTime}
+                        </span>
+                      </div>
                     </>
                   )}
                 </div>
 
-                <div className="pt-4">
+                <div>
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="text-[11px] uppercase tracking-[0.2em] text-neutral-400 hover:text-[#c5a880] transition-colors cursor-pointer bg-transparent border-0"
+                    className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-neutral-400 hover:text-[#c5a880] transition-colors cursor-pointer bg-transparent border-0"
                   >
-                    {prefs.reset} →
+                    <span>{prefs.reset}</span>
+                    <span>→</span>
                   </button>
                 </div>
               </div>

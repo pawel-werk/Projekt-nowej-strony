@@ -84,7 +84,9 @@ export interface TranslationSchema {
       methodLabel: string;
       methods: {
         phone: string;
+        phoneFallback: string;
         email: string;
+        emailFallback: string;
         showroom: string;
         showroomHint: string;
       };
@@ -96,9 +98,12 @@ export interface TranslationSchema {
       timeLabel: string;
       anyTime: string;
       submit: string;
-      skip: string;
+      doneEyebrow: string;
       doneTitle: string;
       doneSummary: string;
+      summaryMethod: string;
+      summaryDay: string;
+      summaryTime: string;
       reset: string;
     };
   };
@@ -249,27 +254,32 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       direct: "Wolisz pisać bezpośrednio?",
       recaptcha: "Ten formularz jest chroniony przez reCAPTCHA.",
       preferences: {
-        sentBadge: "Wiadomość została wysłana. Dziękujemy za kontakt.",
+        sentBadge: "Wiadomość wysłana · Dziękujemy",
         title: "Preferowana forma i pora kontaktu",
-        sub: "Wybierz preferowaną formę i orientacyjny czas kontaktu zwrotnego — dostosujemy się do Ciebie.",
-        methodLabel: "Preferowana forma kontaktu",
+        sub: "Wskaż, jak i kiedy najwygodniej będzie Ci odebrać naszą odpowiedź — dostosujemy się.",
+        methodLabel: "Forma kontaktu",
         methods: {
           phone: "Telefon",
+          phoneFallback: "Kontakt telefoniczny",
           email: "E-mail",
-          showroom: "Spotkanie w salonie",
-          showroomHint: "Aleja Bielany",
+          emailFallback: "Odpowiedź mailowa",
+          showroom: "Spotkanie",
+          showroomHint: "Salon · Aleja Bielany",
         },
-        phonePrompt: "Podaj numer telefonu do kontaktu",
+        phonePrompt: "Numer telefonu do kontaktu",
         dayLabel: "Preferowany dzień",
         anyDay: "Dowolny dzień",
-        customDay: "Inny dzień",
+        customDay: "Inna data",
         tomorrow: "Jutro",
-        timeLabel: "Preferowany przedział godzinowy",
+        timeLabel: "Przedział godzinowy",
         anyTime: "Dowolna pora",
         submit: "Zapisz preferencje",
-        skip: "Pomiń — odezwijcie się w dogodnym momencie",
-        doneTitle: "Preferencje zapisane",
-        doneSummary: "Dziękujemy. Postaramy się odezwać zgodnie z wybranymi preferencjami:",
+        doneEyebrow: "Zgłoszenie kompletne",
+        doneTitle: "Dziękujemy za wiadomość",
+        doneSummary: "Odezwiemy się zgodnie z wybranymi preferencjami kontaktu.",
+        summaryMethod: "Forma",
+        summaryDay: "Dzień",
+        summaryTime: "Godziny",
         reset: "Wyślij kolejną wiadomość",
       },
     },
@@ -418,27 +428,32 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       direct: "Prefer to write directly?",
       recaptcha: "This form is protected by reCAPTCHA.",
       preferences: {
-        sentBadge: "Message sent. Thank you for reaching out.",
+        sentBadge: "Message sent · Thank you",
         title: "When is the best time to reach you?",
         sub: "Let us know your preferred way and time window for a reply — we'll adapt to your schedule.",
-        methodLabel: "Preferred contact method",
+        methodLabel: "Contact method",
         methods: {
-          phone: "Phone call",
+          phone: "Phone",
+          phoneFallback: "Phone call",
           email: "E-mail",
-          showroom: "Showroom visit",
+          emailFallback: "Email reply",
+          showroom: "Showroom",
           showroomHint: "Aleja Bielany",
         },
-        phonePrompt: "Enter your phone number",
+        phonePrompt: "Phone number",
         dayLabel: "Preferred day",
         anyDay: "Any day",
         customDay: "Other date",
         tomorrow: "Tomorrow",
-        timeLabel: "Preferred time window",
+        timeLabel: "Time window",
         anyTime: "Any time",
         submit: "Save preferences",
-        skip: "Skip — reach out anytime",
-        doneTitle: "Preferences saved",
-        doneSummary: "Thank you. We'll reach out according to your preferences:",
+        doneEyebrow: "Inquiry complete",
+        doneTitle: "Thank you for reaching out",
+        doneSummary: "We'll follow up according to your contact preferences.",
+        summaryMethod: "Method",
+        summaryDay: "Day",
+        summaryTime: "Hours",
         reset: "Send another message",
       },
     },
