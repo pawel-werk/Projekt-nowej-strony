@@ -256,7 +256,7 @@ export const translations: Record<'pl' | 'en', TranslationSchema> = {
       preferences: {
         sentBadge: "Wiadomość wysłana · Dziękujemy",
         title: "Preferowana forma i pora kontaktu",
-        sub: "Wskaż, jak i kiedy najwygodniej będzie Ci odebrać naszą odpowiedź — dostosujemy się.",
+        sub: "Wskaż, jak i kiedy możemy porozmawiać.",
         methodLabel: "Forma kontaktu",
         methods: {
           phone: "Telefon",
