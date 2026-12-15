@@ -43,7 +43,7 @@ export const saleProducts: SaleItem[] = [
     dimensions: 'Szer. 320 cm x Wys. 260 cm x Gł. 60 cm',
     material: 'MDF lakier mat / fronty anti-fingerprint',
     oldPrice: 92000,
-    newPrice: 69500,
+    newPrice: 75200,
     image: 'https://i.postimg.cc/Nj30LkVB/1.jpg',
     gallery: [
       'https://i.postimg.cc/Nj30LkVB/1.jpg',
@@ -60,7 +60,7 @@ export const saleProducts: SaleItem[] = [
     dimensions: 'Szer. 280 cm x Wys. 250 cm x Gł. 60 cm',
     material: 'Fronty lakierowane (półmat), blat kompozytowy',
     oldPrice: 97800,
-    newPrice: 68750,
+    newPrice: 74700,
     image: 'https://i.postimg.cc/1tP5r5sX/ro-z-owa-1.jpg',
     gallery: [
       'https://i.postimg.cc/1tP5r5sX/ro-z-owa-1.jpg',
@@ -77,7 +77,7 @@ export const saleProducts: SaleItem[] = [
     dimensions: 'Wymiary dostępne na zapytanie',
     material: 'Płyta meblowa premium, profile aluminiowe, zintegrowane oświetlenie LED',
     oldPrice: 75500,
-    newPrice: 34700,
+    newPrice: 43700,
     image: 'https://i.postimg.cc/T35CxTmH/1.jpg',
     gallery: [
       'https://i.postimg.cc/T35CxTmH/1.jpg',
