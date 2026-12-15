@@ -86,17 +86,5 @@ export const saleProducts: SaleItem[] = [
       'https://i.postimg.cc/SxYD4mCQ/4.jpg'
     ],
     isExhibition: true,
-  },
-  {
-    id: 'sale-6',
-    title: 'Stół Jadalniany Z Litego Dębu',
-    category: 'Stoły i komody',
-    description: 'Masywny stół z blatem z naturalnego litego drewna dębowego, uszlachetnionego olejem. Spoczywa na unikalnej, stalowej podstawie geometrycznej.',
-    dimensions: '220 cm x 100 cm x 76 cm',
-    material: 'Lity dąb olejowany, stal lakierowana proszkowo',
-    oldPrice: 95000,
-    newPrice: 58000,
-    image: 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80',
-    isExhibition: true,
   }
 ];

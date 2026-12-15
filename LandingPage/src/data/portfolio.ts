@@ -39,7 +39,7 @@ export const portfolioItems: PortfolioItem[] = [
       'Matowe fronty Anty Finger bezuchwytowe',
       'Przeszklenia z czarnego szkła'
     ],
-    instagramReelUrl: 'https://www.instagram.com/p/DdtaQQ6CZ8O/', // Link do rolki na IG
+    instagramReelUrl: 'https://www.instagram.com/p/DdtaQQ6CZ8O/',
   },
   {
     id: 'kuchnia-wyspa-jasny-blat',
@@ -63,7 +63,8 @@ export const portfolioItems: PortfolioItem[] = [
       'Fornir naturalny (wysoka zabudowa i stół barowy)',
       'Czarne profile uchwytowe',
       'Stal nierdzewna szczotkowana (bateria zlewozmywakowa)'
-    ]
+    ],
+    instagramReelUrl: 'https://www.instagram.com/p/DdeD5UUMjQU/',
   },
   {
     id: 'kuchnia-biel-szarosc-drewno',
